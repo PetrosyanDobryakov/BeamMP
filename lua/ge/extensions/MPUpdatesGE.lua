@@ -13,23 +13,24 @@ local M = {}
 
 
 -- Tickrate - how often data is being sent from the client, in seconds
+-- LEAGUE: race profile — позиция/инпуты 60 Гц, мусор ВЫКЛ, нужное оставлено
 local nodesTimer = 0
-local nodesTickrate = 1/15
+local nodesTickrate = 1/15 -- LEAGUE: nodes ВЫКЛ в гонке (тик закомментирован ниже)
 
 local positionTimer = 0
-local positionTickrate = 0.020
+local positionTickrate = 1/60 -- LEAGUE: было 0.020 (50 Гц)
 
 local inputsTimer = 0
-local inputsTickrate = 1/30
+local inputsTickrate = 1/60 -- LEAGUE: было 1/30
 
 local electricsTimer = 0
-local electricsTickrate = 1/15
+local electricsTickrate = 1/10 -- LEAGUE: было 1/15
 
 local powertrainTimer = 0
-local powertrainTickrate = 1/10
+local powertrainTickrate = 1/10 -- LEAGUE: ОСТАВЛЯЕМ (мотор/коробка, без него «заглохший» баг)
 
 local controllerTimer = 0
-local controllerTickrate = 1/15
+local controllerTickrate = 1/15 -- LEAGUE: контроллеры ВЫКЛ в гонке
 
  -- This doesn't do anything because the data isn't queued on the receiving end
 local function onPlayerConnect()
@@ -50,7 +51,7 @@ local function onUpdate(dt)
 		nodesTimer = nodesTimer + dt
 		if nodesTimer >= nodesTickrate then
 			nodesTimer = (nodesTimer - nodesTickrate) % nodesTickrate
-			nodesGE.tick() -- Comment this line to disable nodes synchronization
+			-- nodesGE.tick() -- LEAGUE: ВЫКЛ для гонки
 		end
 
 		positionTimer = positionTimer + dt
@@ -80,7 +81,7 @@ local function onUpdate(dt)
 		controllerTimer = controllerTimer + dt
 		if controllerTimer >= controllerTickrate then
 			controllerTimer = (controllerTimer - controllerTickrate) % controllerTickrate
-			MPControllerGE.tick() -- Comment this line to disable controller synchronization
+			-- MPControllerGE.tick() -- LEAGUE: ВЫКЛ для гонки
 		end
 	end
 end

@@ -159,10 +159,8 @@ local vehAcc = vec3()
 
 
 local function setPing(p)
-	-- some ping packets seem to go missing on local servers
-	if p < 0.99 or p > 1.01 then
-		ownPing = p
-	end
+	-- LEAGUE: убран странный фильтр (дропал часть замеров, врал timeOffset)
+	ownPing = p
 end
 
 
